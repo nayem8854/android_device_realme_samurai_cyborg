@@ -1,11 +1,11 @@
 aidl_interface {
-    name: "vendor.oplus.hardware.syshelper",
+    name: "vendor.oplus.aidl.syshelper",
     srcs: [
-        "vendor/oplus/hardware/syshelper/*.aidl",
+        "vendor/oplus/aidl/syshelper/*.aidl",
     ],
     vendor_available: true,
-    owner: "oplus",
     system_ext_specific: true,
+    owner: "Oplus",
     local_include_dir: ".",
     stability: "vintf",
     backend: {
@@ -23,5 +23,6 @@ aidl_interface {
             imports: [],
         },
     ],
+ //   frozen: true,
 
 }

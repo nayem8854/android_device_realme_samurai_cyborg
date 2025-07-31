@@ -1,0 +1,3 @@
+attribute hal_oplus_syshelper;
+attribute hal_oplus_syshelper_client;
+attribute hal_oplus_syshelper_server;

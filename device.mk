@@ -224,11 +224,10 @@ PRODUCT_PACKAGES += \
 
 # Fingerprint
 PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint@2.3-service.samurai \
-    android.hardware.biometrics.fingerprint@2.3.vendor \
-    libshims_fingerprint.samurai
+    android.hardware.biometrics.fingerprint-service.oplus_samurai \
+    libshims_fingerprint.oplus_samurai
 
-$(call soong_config_set,surfaceflinger,udfps_lib,//$(LOCAL_PATH):libudfps_extension.samurai)
+$(call soong_config_set,surfaceflinger,udfps_lib,//$(LOCAL_PATH):libudfps_extension.oplus_samurai)
 
 # fingerprint (IFAA)
 PRODUCT_PACKAGES += \
@@ -468,7 +467,6 @@ PRODUCT_PACKAGES += \
     libsensorndkbridge \
     sensors.oplus \
     vendor.lineage.oplus_als.service \
-    vendor.oplus.hardware.syshelper.service
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
