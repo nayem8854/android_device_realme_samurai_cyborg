@@ -48,13 +48,20 @@ BOARD_KERNEL_CMDLINE := \
     service_locator.enable=1 \
     swiotlb=2048 \
     cgroup_disable=pressure
-BOARD_KERNEL_IMAGE_NAME := Image.gz-dtb
+BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_SEPARATED_DTBO := true
 BOARD_KERNEL_TAGS_OFFSET := 0x00000100
 BOARD_RAMDISK_USE_LZ4 := true
-TARGET_KERNEL_CONFIG := samurai_defconfig vendor/debugfs.config
-TARGET_KERNEL_SOURCE := kernel/realme/sm8150
+
+# সোর্স থেকে কার্নেল বিল্ড বন্ধ করা হলো
+TARGET_NO_KERNEL := false
+
+# প্রিবিল্ট কার্নেল এবং DTBO ইমেজের পাথ (নিচের পাথ দুটি আপনার প্রজেক্ট অনুযায়ী সেট করুন)
+TARGET_PREBUILT_KERNEL := device/realme/samurai/prebuilts/Image.gz
+BOARD_PREBUILT_DTBOIMAGE := device/realme/samurai/prebuilts/dtbo.img
+TARGET_KERNEL_VERSION := 4.14
+
 
 # Platform
 TARGET_BOARD_PLATFORM := msmnile
