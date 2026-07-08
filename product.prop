@@ -22,7 +22,7 @@ bluetooth.profile.tbs.server.enabled=true
 bluetooth.profile.vc.server.enabled=true
 
 # BPF
-ro.bpf.kver_override=5.4.186
+ro.bpf.kver_override=5.10.239
 
 # Google Assistant
 ro.opa.eligible_device=true
