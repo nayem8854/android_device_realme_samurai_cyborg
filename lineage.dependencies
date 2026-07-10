@@ -1,0 +1,14 @@
+[
+  {
+    "repository": "android_kernel_realme_sm8150",
+    "target_path": "kernel/realme/sm8150"
+  },
+  {
+    "repository": "proprietary_vendor_realme_samurai",
+    "target_path": "vendor/realme/samurai"
+  },
+  {
+    "repository": "android_packages_apps_RealmeParts",
+    "target_path": "packages/apps/RealmeParts"
+  }
+]
