@@ -4,6 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Inherit from samurai device
 $(call inherit-product, device/realme/samurai/device.mk)
 
 # Inherit some common Lineage stuff.
@@ -13,8 +14,10 @@ $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 PRODUCT_BRAND := realme
 PRODUCT_DEVICE := samurai
 PRODUCT_MANUFACTURER := realme
-PRODUCT_MODEL := Realme X2 Pro
+PRODUCT_MODEL := RMX1931
 PRODUCT_NAME := lineage_samurai
+
+PRODUCT_GMS_CLIENTID_BASE := android-oppo
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="RMX1931-user 11 RKQ1.200928.002 1625457120608 release-keys" \
@@ -23,8 +26,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=RMX1931 \
     SystemDevice=RMX1931 \
     SystemName=RMX1931
-
-PRODUCT_GMS_CLIENTID_BASE := android-oppo
 
 TARGET_HAS_UDFPS := true
 TARGET_SUPPORTS_QUICK_TAP := true
