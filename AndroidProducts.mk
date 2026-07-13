@@ -6,3 +6,8 @@
 
 PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/lineage_samurai.mk
+
+COMMON_LUNCH_CHOICES := \
+    lineage_samurai-user \
+    lineage_samurai-userdebug \
+    lineage_samurai-eng
