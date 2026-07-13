@@ -40,7 +40,6 @@ PRODUCT_PACKAGES += \
     NcmTetheringOverlay \
     SettingsProviderRes \
     SettingsRes \
-    SimpleDeviceConfigCommon \
     SystemUIRes \
     TelephonyRes \
     WifiRes
