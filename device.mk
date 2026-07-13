@@ -43,7 +43,6 @@ PRODUCT_PACKAGES += \
     SimpleDeviceConfigCommon \
     SystemUIRes \
     TelephonyRes \
-    TetheringRes \
     WifiRes
 
 # Permissions
