@@ -22,6 +22,9 @@
 
     <application
         android:label="IFAAService">
+        <uses-library
+            android:name="ifaamanager"
+            android:required="true" />
 
         <service android:name=".IFAAService"
                  android:exported="true" />
