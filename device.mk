@@ -228,6 +228,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml \
 
+# Doze — OplusDoze ONLY (pickup via tilt). RealmeParts doze is disabled in the app.
+PRODUCT_PACKAGES += \
+    OplusDoze \
+    OplusDozeResCommon
+
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm@1.4.vendor \
@@ -235,6 +240,7 @@ PRODUCT_PACKAGES += \
     libcrypto-v33
 
 # Fingerprint
+# Device-local 2.3 wrapper: sysfs /sys/kernel/oppo_display/* + syshelper AIDL.
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.fingerprint@2.3-service.samurai \
     android.hardware.biometrics.fingerprint@2.3.vendor \
