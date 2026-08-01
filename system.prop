@@ -77,9 +77,6 @@ vendor.media.vpp.enable=true
 # Memory optimizations
 ro.vendor.qti.sys.fw.bservice_enable=true
 
-# Mock
-persist.sys.force_sw_gles=1
-
 # Netflix custom property
 ro.netflix.bsp_rev=Q855-16947-1
 
