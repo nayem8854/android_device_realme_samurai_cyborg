@@ -8,7 +8,6 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 import android.hardware.fingerprint.Fingerprint;
 import android.hardware.fingerprint.FingerprintManager;
-import android.os.Build;
 import android.os.Build.VERSION;
 import android.os.IBinder;
 import android.os.IBinder.DeathRecipient;
@@ -117,6 +116,12 @@ public class IFAAManagerImpl extends IFAAManagerV4 {
     }
 
     public String getDeviceModel() {
+        // The IFAA server identifies devices by the model string registered
+        // for the device, not by the marketing name. This device (realme X2
+        // Pro, codename samurai) is registered with the IFAA server under the
+        // OPPO internal product code "OPPO-R9065". Do not change this to the
+        // marketing name or Build.* properties, or IFAA-based banking apps
+        // will fail device registration.
         String model = "OPPO-R9065";
         return model;
     }
