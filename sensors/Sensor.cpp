@@ -73,7 +73,8 @@ Sensor::Sensor(int32_t sensorHandle, ISensorsEventCallback* callback)
       mSamplingPeriodNs(0),
       mLastSampleTimeNs(0),
       mCallback(callback),
-      mMode(OperationMode::NORMAL) {
+      mMode(OperationMode::NORMAL),
+      mStopThread(false) {
     mSensorInfo.sensorHandle = sensorHandle;
     mSensorInfo.vendor = "The LineageOS Project";
     mSensorInfo.version = 1;
