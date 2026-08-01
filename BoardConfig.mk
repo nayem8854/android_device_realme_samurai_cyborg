@@ -161,6 +161,15 @@ TARGET_SYSTEM_PROP += $(DEVICE_PATH)/system.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 
 # Verified Boot
+#
+# NOTE: --flags 3 sets AVB_VBMETA_IMAGE_FLAGS_HASHTREE_DISABLED (1) and
+# AVB_VBMETA_IMAGE_FLAGS_VERIFICATION_DISABLED (2). This disables boot image
+# and dm-verity verification, which is required because LineageOS images are
+# signed with the public AOSP test keys rather than the OEM key embedded in
+# the bootloader. Enabling verification here would cause the device to refuse
+# to boot any LineageOS image. The fingerprint HAL also relies on the
+# unlocked/orange verified boot state that this implies (see
+# fingerprint/BiometricsFingerprintShim.cpp).
 BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
