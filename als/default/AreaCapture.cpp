@@ -50,6 +50,7 @@ AreaCapture::AreaCapture() {
 // frameworks/base/core/java/android/view/SurfaceControl.java
 sp<IBinder> AreaCapture::getInternalDisplayToken() {
     const auto displayIds = SurfaceComposerClient::getPhysicalDisplayIds();
+    if (displayIds.empty()) return nullptr;
     return SurfaceComposerClient::getPhysicalDisplayToken(displayIds[0]);
 }
 
@@ -75,8 +76,16 @@ ndk::ScopedAStatus AreaCapture::getAreaBrightness(AreaRgbCaptureResult* _aidl_re
         return ndk::ScopedAStatus::fromServiceSpecificError(-1);
     }
 
+    if (captureResults.buffer == nullptr) {
+        ALOGE("Capture buffer is null");
+        return ndk::ScopedAStatus::fromServiceSpecificError(-1);
+    }
+
     uint8_t* out;
-    captureResults.buffer->lock(GraphicBuffer::USAGE_SW_READ_OFTEN, reinterpret_cast<void**>(&out));
+    if (captureResults.buffer->lock(GraphicBuffer::USAGE_SW_READ_OFTEN, reinterpret_cast<void**>(&out)) != ::android::NO_ERROR) {
+        ALOGE("Failed to lock buffer");
+        return ndk::ScopedAStatus::fromServiceSpecificError(-1);
+    }
 
     auto resultWidth = captureResults.buffer->getWidth();
     auto resultHeight = captureResults.buffer->getHeight();
