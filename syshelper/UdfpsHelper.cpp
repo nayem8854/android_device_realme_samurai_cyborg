@@ -43,9 +43,9 @@ UdfpsHelper::UdfpsHelper()
 
     LOG(INFO) << "FP Touch Down!";
     currentIsDownState = true;
-    // OnUdfpsTouchStatusChanged(true);
-    mWaitCV.notify_all();
     lock.unlock();
+    mWaitCV.notify_all();
+    OnUdfpsTouchStatusChanged(true);
 
     return ndk::ScopedAStatus::ok();
 }
@@ -54,9 +54,9 @@ UdfpsHelper::UdfpsHelper()
 
     LOG(INFO) << "FP Touch Up!";
     currentIsDownState = false;
-    // OnUdfpsTouchStatusChanged(false);
-    mWaitCV.notify_all();
     lock.unlock();
+    mWaitCV.notify_all();
+    OnUdfpsTouchStatusChanged(false);
 
     return ndk::ScopedAStatus::ok();
 }
