@@ -268,10 +268,6 @@ on property:sys.boot_completed=1
     setprop lmkd.reinit 1
     write /sys/devices/virtual/cvp/cvp/boot 1
 
-service qcom-c_core-sh  /vendor/bin/init.qcom.class_core.sh
-    class core
-    user root
-    oneshot
 
 service qcom-c_main-sh /vendor/bin/init.class_main.sh
     class main
