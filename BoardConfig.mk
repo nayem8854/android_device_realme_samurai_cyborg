@@ -39,6 +39,10 @@ TARGET_NO_BOOTLOADER := true
 BOARD_BOOTIMG_HEADER_VERSION := 1
 BOARD_MKBOOTIMG_ARGS := --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 BOARD_KERNEL_BASE := 0x00000000
+# kpti=off disables Kernel Page Table Isolation (Meltdown mitigation) for
+# performance on the SM8150 (msmnile). This matches the kernel defconfig
+# default used by the vendor kernel; the SCS (Speculative Control Support)
+# and PAN mitigations remain enabled. See TARGET_KERNEL_CONFIG.
 BOARD_KERNEL_CMDLINE := \
     androidboot.boot_devices=soc/1d84000.ufshc \
     androidboot.console=ttyMSM0 \
