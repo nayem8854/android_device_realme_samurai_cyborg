@@ -62,6 +62,7 @@ UdfpsHelper::UdfpsHelper()
 }
 
 ::ndk::ScopedAStatus UdfpsHelper::getTouchStatus(bool* aidl_return) {
+    std::lock_guard<decltype(fpdown_mutex_lock)> lock(fpdown_mutex_lock);
     *aidl_return = currentIsDownState;
 
     return ndk::ScopedAStatus::ok();
@@ -82,19 +83,23 @@ void UdfpsHelper::OnUdfpsTouchStatusChanged(bool isDowned) {
 }
 
 void UdfpsHelper::run() {
-    std::unique_lock<std::mutex> runLock(run_mutex_lock);
+    std::unique_lock<std::mutex> lock(fpdown_mutex_lock);
 
     while (true) {
         if (!currentIsDownState) {
-            mWaitCV.wait(runLock, [&] {
+            mWaitCV.wait(lock, [&] {
                 return currentIsDownState;
             });
         }
         else {
+            lock.unlock();
             sleep(3);
+            lock.lock();
             if (currentIsDownState) {
                 LOG(WARNING) << "FP Force Touch up because down time is larger than 3s!";
+                lock.unlock();
                 touchUp();
+                lock.lock();
             }
         }
     }
@@ -110,13 +115,24 @@ void UdfpsHelper::startThread(UdfpsHelper* helper) {
         return ndk::ScopedAStatus::fromExceptionCode(EX_NULL_POINTER);
     }
 
+    auto linkedCallback = LinkedCallback::Make(ref<UdfpsHelper>(), callback);
+    if (linkedCallback == nullptr) {
+        return ndk::ScopedAStatus::fromExceptionCode(EX_NULL_POINTER);
+    }
+
     {
         std::lock_guard<decltype(callback_mutex_lock)> lock(callback_mutex_lock);
-        callbacks_.emplace_back(LinkedCallback::Make(ref<UdfpsHelper>(), callback));
+        callbacks_.emplace_back(std::move(linkedCallback));
         // unlock
     }
 
-    if (auto res = callback->onUdfpsTouchStatusChanged(currentIsDownState); IsDeadObjectLogged(res)) {
+    bool isDown = false;
+    {
+        std::lock_guard<decltype(fpdown_mutex_lock)> lock(fpdown_mutex_lock);
+        isDown = currentIsDownState;
+    }
+
+    if (auto res = callback->onUdfpsTouchStatusChanged(isDown); IsDeadObjectLogged(res)) {
         LOG(ERROR) << "register Callback is Dead Object, remove!";
         (void)unregisterCallback(callback);
     }
