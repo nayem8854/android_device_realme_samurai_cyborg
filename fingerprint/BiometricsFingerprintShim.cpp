@@ -21,6 +21,14 @@
 #include <dlfcn.h>
 #include <string.h>
 
+// The proprietary OPlus/Goodix fingerprint HAL refuses to perform enrollment
+// or authentication when it detects the device is running with an unlocked
+// bootloader (verified boot state != green). Because LineageOS is booted with
+// an unlocked bootloader (see BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS --flags 3 in
+// BoardConfig.mk), this shim reports the same verified boot state that the
+// device exposes while running stock firmware, so that the vendor HAL behaves
+// as expected. Note that these properties only influence the fingerprint
+// vendor HAL; they do not affect Android's own verified boot reporting.
 extern "C" int __system_property_get(const char* __name, char* __value) {
     static auto __system_property_get_orig = reinterpret_cast<typeof(__system_property_get)*>(
             dlsym(RTLD_NEXT, "__system_property_get"));
