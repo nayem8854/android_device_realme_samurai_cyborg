@@ -29,9 +29,15 @@ public class IFAAService extends Service {
 
         @Override
         public byte[] processCmd_v2(byte[] param) {
-            if (IFAAService.this.checkCallingOrSelfPermission(android.Manifest.permission.USE_FINGERPRINT)
+            // Use checkCallingPermission() (not checkCallingOrSelfPermission()):
+            // this process runs in the system UID (sharedUserId android.uid.system),
+            // so "or self" would always grant the normal-level USE_FINGERPRINT
+            // permission and the guard would never reject anyone.
+            if (IFAAService.this.checkCallingPermission(android.Manifest.permission.USE_FINGERPRINT)
                     != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                if (DEBUG) Slog.e(TAG, "Permission denied");
+                Slog.e(TAG, "processCmd_v2 permission denied, caller pid="
+                        + android.os.Binder.getCallingPid()
+                        + " uid=" + android.os.Binder.getCallingUid());
                 return null;
             }
             if (param == null) {
