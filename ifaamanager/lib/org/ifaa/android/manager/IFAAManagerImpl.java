@@ -184,7 +184,7 @@ public class IFAAManagerImpl extends IFAAManagerV4 {
             List<Fingerprint> myFingerprintList = this.mFingerprintManager.getEnrolledFingerprints();
             if (!(myFingerprintList == null || myFingerprintList.size() == 0)) {
                 myIDList = new int[myFingerprintList.size()];
-                for (i = 0; i < myFingerprintList.size() - 1; i++) {
+                for (i = 0; i < myFingerprintList.size(); i++) {
                     if (myFingerprintList.get(i) != null) {
                         myIDList[i] = ((Fingerprint) myFingerprintList.get(i)).getBiometricId();
                     }
