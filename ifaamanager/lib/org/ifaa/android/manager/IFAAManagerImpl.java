@@ -214,7 +214,9 @@ public class IFAAManagerImpl extends IFAAManagerV4 {
         if (DEBUG) Slog.i(TAG, "processCmdV2 sdk:" + VERSION.SDK_INT);
 
         try {
-            return mService.processCmd_v2(data);
+            if (mService != null) {
+                return mService.processCmd_v2(data);
+            }
         } catch (RemoteException e) {
             if (DEBUG) Slog.e(TAG, "processCmdV2 transact failed. " + e);
         }

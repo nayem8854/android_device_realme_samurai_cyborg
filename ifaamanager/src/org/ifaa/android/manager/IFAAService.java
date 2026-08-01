@@ -29,6 +29,15 @@ public class IFAAService extends Service {
 
         @Override
         public byte[] processCmd_v2(byte[] param) {
+            if (IFAAService.this.checkCallingOrSelfPermission(android.Manifest.permission.USE_FINGERPRINT)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                if (DEBUG) Slog.e(TAG, "Permission denied");
+                return null;
+            }
+            if (param == null) {
+                if (DEBUG) Slog.e(TAG, "param is null");
+                return null;
+            }
             HwParcel reply = new HwParcel();
             try {
                 if (mService == null) {
