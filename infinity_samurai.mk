@@ -6,15 +6,15 @@
 
 $(call inherit-product, device/realme/samurai/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit some common infinity stuff.
+$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 
 # Device identifier. This must come after all inclusions.
 PRODUCT_BRAND := realme
 PRODUCT_DEVICE := samurai
 PRODUCT_MANUFACTURER := realme
 PRODUCT_MODEL := Realme X2 Pro
-PRODUCT_NAME := lineage_samurai
+PRODUCT_NAME := infinity_samurai
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="RMX1931-user 11 RKQ1.200928.002 1625457120608 release-keys" \
@@ -28,4 +28,14 @@ PRODUCT_GMS_CLIENTID_BASE := android-oppo
 
 TARGET_HAS_UDFPS := true
 TARGET_SUPPORTS_QUICK_TAP := true
-TARGET_ENABLE_BLUR := true
+TARGET_SUPPORTS_BLUR := true
+
+# GApps defaults; override WITH_GAPPS=false at lunch for vanilla builds.
+WITH_GAPPS := true
+ifeq ($(WITH_GAPPS),true)
+TARGET_BUILD_GOOGLE_TELEPHONY := true
+TARGET_SHIPS_FULL_GAPPS := true
+endif
+
+#Infinity-X
+INFINITY_MAINTAINER := NAYEM_&_TITAN
