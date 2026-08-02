@@ -221,11 +221,7 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.memtrack-service
 
 # Dolby
-PRODUCT_PACKAGES += \
-    XiaomiDolby
-
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/audio/dax-default.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dolby/dax-default.xml \
+$(call inherit-product, vendor/lunaris/dolby/dolby.mk)
 
 # Doze — OplusDoze ONLY (pickup via tilt). RealmeParts doze is disabled in the app.
 PRODUCT_PACKAGES += \

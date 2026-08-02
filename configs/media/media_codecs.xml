@@ -163,6 +163,7 @@ Only the three quirks included above are recognized at this point:
         <Domain name="telephony" enabled="true" />
         <Setting name="max-video-encoder-input-buffers" value="11" />
     </Settings>
+    <Include href="media_codecs_dolby_audio.xml" />
     <Encoders>
         <MediaCodec name="OMX.qcom.video.encoder.avc" type="video/avc" >
             <Quirk name="requires-allocate-on-input-ports" />
